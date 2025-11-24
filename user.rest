@@ -1,0 +1,15 @@
+GET http://localhost:9000/start
+
+
+### 1) 정상적인 요청 (등록된 redirect_uri)
+GET http://localhost:9001/authorize
+    ?client_id=demo-client
+    &redirect_uri=http://localhost:9000/callback
+    &response_type=code
+
+
+### 2) 잘못된 redirect_uri (등록되지 않은 경우 → redirect_uri_mismatch 오류)
+GET http://localhost:9001/authorize
+    ?client_id=demo-client
+    &redirect_uri=http://evil.com/callback
+    &response_type=code
